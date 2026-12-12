@@ -4,8 +4,8 @@ package computersystemproject2;
  * Represents a storage device (e.g. SSD or HDD).
  * Keeps track of total and used capacity and simulates storing/removing data.
  */
-public class Storage {
-
+public abstract class Storage {
+    
     // Attributes (encapsulated)
     private String deviceName;
     private double totalCapacity;   // in GB
@@ -25,7 +25,11 @@ public class Storage {
         this.totalCapacity = totalCapacity;
         this.usedCapacity = 0;
     }
-
+    
+    //Abstract methods
+    public abstract void readData();
+    public abstract void writeData();
+    
     // Report available storage space
     public double getAvailableCapacity() {
         return totalCapacity - usedCapacity;
@@ -33,22 +37,18 @@ public class Storage {
 
     // Simulate storing data (returns false if the operation is invalid)
     public boolean storeData(double amount) {
-
         if (amount <= 0 || amount > getAvailableCapacity()) {
             return false;
         }
-
         usedCapacity += amount;
         return true;
     }
 
     // Simulate removing data (returns false if the operation is invalid)
     public boolean removeData(double amount) {
-
         if (amount <= 0 || amount > usedCapacity) {
             return false;
         }
-
         usedCapacity -= amount;
         return true;
     }

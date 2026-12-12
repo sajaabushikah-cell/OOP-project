@@ -5,6 +5,7 @@ package computersystemproject2;
  * A Computer HAS-A CPU, a RAM and a Storage device (composition),
  * and coordinates the interaction between them.
  */
+import java.util.ArrayList;
 public class Computer {
 
     // Attributes (encapsulated)
@@ -13,10 +14,10 @@ public class Computer {
     private RAM ram;          // Has-a RAM
     private Storage storage;  // Has-a Storage
     private boolean powerOn;
+    private ArrayList<Connectable> devices;
 
     // Constructor
     public Computer(String computerName, CPU cpu, RAM ram, Storage storage) {
-
         if (computerName == null || computerName.trim().isEmpty()) {
             throw new IllegalArgumentException("Computer name cannot be empty.");
         }
@@ -29,6 +30,7 @@ public class Computer {
         this.ram = ram;
         this.storage = storage;
         this.powerOn = false;
+        this.devices = new ArrayList<>();
     }
 
     // ---------- Power control ----------
@@ -77,6 +79,112 @@ public class Computer {
     public boolean removeData(double amount) {
         return powerOn && storage.removeData(amount);
     }
+    
+    public boolean readStorageData(){
+        if (!powerOn) {
+        return false;
+    }
+    storage.readData();
+        return true;
+    }
+
+    public boolean writeStorageData() {
+       if (!powerOn) {
+        return false;
+    }
+    storage.writeData();
+       return true;
+    }
+    
+    
+    public void addDevice(Connectable device) {
+    if (device == null) {
+        System.out.println("Invalid device.");
+        return;
+    }
+
+    if (devices.contains(device)) {
+        System.out.println("Device is already added.");
+        return;
+    }
+
+    devices.add(device);
+    device.connect();
+    }
+
+    public void removeDevice(int index) {
+        if (index < 0 || index >= devices.size()) {
+           System.out.println("Invalid device number.");
+        return;
+    }
+
+    Connectable device = devices.remove(index);
+    device.disconnect();
+    }
+
+    public void displayDevices() {
+        System.out.println("\n===== CONNECTED DEVICES =====");
+
+        if (devices.isEmpty()) {
+           System.out.println("No devices connected.");
+        return;
+    }
+
+        for (int i = 0; i < devices.size(); i++) {
+            System.out.println("\nDevice " + (i + 1) + ":");
+            devices.get(i).displayDeviceInfo();
+        }
+    }
+    
+    // ---------- Hardware Upgrades ----------
+    public boolean replaceCPU(CPU newCPU) {
+        if (powerOn) {
+            System.out.println("Error: Turn off the computer first.");
+            return false;
+        }
+
+        if (newCPU == null) {
+            System.out.println("Error: Invalid CPU.");
+            return false;
+        }
+
+        cpu = newCPU;
+        System.out.println("CPU replaced successfully.");
+        return true;
+    }
+
+    public boolean replaceRAM(RAM newRAM) {
+        if (powerOn) {
+            System.out.println("Error: Turn off the computer first.");
+            return false;
+        }
+
+        if (newRAM == null) {
+            System.out.println("Error: Invalid RAM.");
+            return false;
+        }
+
+        ram = newRAM;
+        System.out.println("RAM replaced successfully.");
+        return true;
+    }
+
+    public boolean replaceStorage(Storage newStorage) {
+        if (powerOn) {
+            System.out.println("Error: Turn off the computer first.");
+            return false;
+        }
+
+        if (newStorage == null) {
+            System.out.println("Error: Invalid Storage.");
+            return false;
+        }
+
+        storage = newStorage;
+        System.out.println("Storage replaced successfully.");
+        return true;
+    }
+
 
     // ---------- Display ----------
 
